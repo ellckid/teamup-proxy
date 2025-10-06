@@ -4,6 +4,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import { dirname, resolve as pathResolve } from "path";
 import "dotenv/config";
+import cors from "cors";
 
 import { healthController } from "./controllers/healthController";
 import { eventsController } from "./controllers/eventsController";
@@ -21,7 +22,8 @@ const sslOptions = {
 
 const app = express();
 
-app.use(healthController, eventsController, weekEventsController);
+app.use(cors({ origin: "*" }))
+app.use( healthController, eventsController, weekEventsController);
 
 https.createServer(sslOptions, app).listen(PORT, () => {
   console.log(`HTTPS Server running on port ${PORT}`);
